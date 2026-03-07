@@ -1,0 +1,28 @@
+# Python compiled files
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Secrets and environment variables
+.env
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# pytest cache
+.pytest_cache/
+
+# VS Code
+.vscode/
+
+# Production data (affiliate links + full catalog — never commit)
+data/production_data.csv
+
+# Local test caches
+src/tests/.embedding_cache.json
