@@ -3,7 +3,7 @@
 A conversational AI agent built with **LangGraph** and **pgvector** that interviews users, manages complex state, and recommends a gifts using Agentic RAG and semantic search.
 
 <div align="center">
-  <video src="assets/demo.mp4" width="100%" autoplay loop muted playsinline></video>
+  <img src="assets/demo.gif" width="100%" alt="Demo" />
 </div>
 
 ---
@@ -15,7 +15,7 @@ The system uses a state machine to manage the conversation flow, handle backgrou
 ```mermaid
 graph TD
     A([🎁 Start]) --> B[Interviewer Node]
-    B -. background .-> E[🧠 LLM Keyword Extraction]
+    B -. background task .-> E[🧠 LLM Keyword Extraction]
 
     B --> C{Info complete?}
     C -- No, ask more --> B
