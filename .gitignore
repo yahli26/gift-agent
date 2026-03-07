@@ -23,6 +23,7 @@ Thumbs.db
 
 # Production data (affiliate links + full catalog — never commit)
 data/production_data.csv
+data/gifts.csv
 
 # Local test caches
 src/tests/.embedding_cache.json
