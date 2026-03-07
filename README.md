@@ -45,7 +45,7 @@ graph TD
     style Z fill:#FF9800,color:#fff
     style Z2 fill:#FF9800,color:#fff
     style Z3 fill:#f44336,color:#fff
-
+```
 
 ## ⚙️ Core Architecture & Features
 
