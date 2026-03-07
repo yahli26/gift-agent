@@ -3,7 +3,7 @@
 A conversational AI agent built with **LangGraph** and **pgvector** that interviews users, manages complex state, and recommends a gifts using Agentic RAG and semantic search.
 
 <div align="center">
-  <img src="assets/demo.gif" width="50%" alt="Demo" />
+  <img src="assets/demo.gif" width="70%" alt="Demo" />
 </div>
 
 ---
