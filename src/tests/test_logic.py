@@ -30,7 +30,7 @@ from unittest.mock import patch, MagicMock
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
 from src.core.config import embeddings_model
-from src.services.embedding_util import build_embedding_text
+from src.utils.embedding_utils import build_embedding_text
 from src.core.constants import (
     UNLIMITED_BUDGET,
     UNLIMITED_THRESHOLD,
@@ -45,7 +45,7 @@ from src.core.constants import (
     GENDER_MAP,
     RELATIONSHIP_GENDER_INFERENCE,
 )
-from src.services.utils import (
+from src.utils.utils import (
     parse_user_input,
     handle_feedback,
     round_budget_up_10,
@@ -55,7 +55,7 @@ from src.services.utils import (
     can_refine,
     _parse_relationship_with_gender,
 )
-from src.services.embedding_util import (
+from src.utils.embedding_utils import (
     extract_keywords_from_text,
     _parse_llm_keywords,
 )
@@ -1345,7 +1345,7 @@ class TestFeedbackHandling:
         ]
         state = _make_refine_state(search_results=mock_results)
 
-        with patch("src.services.utils.extract_keywords_from_text") as mock_extract:
+        with patch("src.utils.utils.extract_keywords_from_text") as mock_extract:
             mock_extract.return_value = ["travel coffee", "portable brew", "camping espresso"]
             result = handle_feedback(state, "1")
 

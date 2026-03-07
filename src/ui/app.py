@@ -176,7 +176,7 @@ if st.session_state.get("_loading", False):
 
 # All subsequent renders: modules are already cached, these imports are instant.
 from src.services.agent import get_initial_state
-from src.services.utils import (
+from src.utils.utils import (
     parse_user_input,
     handle_feedback,
     round_budget_up_10,
@@ -185,7 +185,7 @@ from src.services.utils import (
     format_budget_display,
     can_refine,
 )
-from src.services.embedding_util import extract_keywords_from_text
+from src.utils.embedding_utils import extract_keywords_from_text
 from src.services.backgroundTask import BackgroundTask
 
 

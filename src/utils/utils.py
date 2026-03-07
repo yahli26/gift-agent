@@ -28,7 +28,7 @@ from src.core.constants import (
 )
 from src.data.database import search_similar_by_id
 from src.services.agent import GiftAgentState
-from src.services.embedding_util import extract_keywords_from_text
+from src.utils.embedding_utils import extract_keywords_from_text
 
 
 # =============================================================================

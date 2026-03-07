@@ -6,7 +6,7 @@ import pandas as pd
 import psycopg
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from src.core.config import DB_NAME, DB_USER, DB_PASS, DB_HOST, embeddings_model
-from src.services.embedding_util import build_embedding_text
+from src.utils.embedding_utils import build_embedding_text
 import time
 
 

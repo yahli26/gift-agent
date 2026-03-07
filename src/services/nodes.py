@@ -13,8 +13,8 @@ from src.core.constants import (
 )
 from src.data.database import search_gifts
 from src.services.agent import GiftAgentState
-from src.services.embedding_util import extract_keywords_from_text
-from src.services.utils import (
+from src.utils.embedding_utils import extract_keywords_from_text
+from src.utils.utils import (
     round_budget_up_10,
     resolve_new_budget,
     is_unlimited,
