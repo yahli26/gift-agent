@@ -14,33 +14,32 @@ The system uses a state machine to manage the conversation flow, handle backgrou
 
 ```mermaid
 graph TD
-    A([Start]) --> R{Router}
+    A([🎁 Start]) --> B[Interviewer Node]
+    B -. background .-> E[🧠 LLM Keyword Extraction]
 
-    R -->|interview| B[Interviewer Node\nAsk about recipient]
-    B --> WAIT([⏸ Wait for user])
+    B --> C{Info complete?}
+    C -- No, ask more --> B
+    C -- Yes --> F
+    E --> F
 
-    R -->|pre_process| D[Pre-Process Node\nLLM keyword extraction]
-    D -->|budget missing| B
-    D -->|budget found| F
+    F[Search Node] --> G[(PostgreSQL + pgvector)]
+    G -- no results --> R[Refiner: expand budget]
+    R --> F
+    G -- results --> H[Present Results + Reasoning]
+    H --> I[Streamlit UI]
 
-    R -->|search| F[Search Node\npgvector cosine similarity]
-    F --> G[(PostgreSQL + pgvector)]
-    F -->|no results| REF[Refiner Node\nExpand budget & retry]
-    REF --> F
-    F -->|results found| H[Present Results]
-
-    H -->|first pass| FEED([⏸ Await feedback])
-    H -->|already refined| END2([End Session])
-
-    FEED -.->|refine / new hobbies| A
-    FEED -.->|done| END1([End])
+    I --> J{User feedback}
+    J -- similar items --> F
+    J -- new search --> B
+    J -- done --> K([✅ End])
 
     style A fill:#4CAF50,color:#fff
-    style END1 fill:#f44336,color:#fff
-    style END2 fill:#f44336,color:#fff
+    style K fill:#f44336,color:#fff
     style G fill:#1565C0,color:#fff
-    style WAIT fill:#FF9800,color:#fff
-    style FEED fill:#FF9800,color:#fff
+    style E fill:#6A1B9A,color:#fff
+    style R fill:#E65100,color:#fff
+    style C fill:#FF9800,color:#fff
+    style J fill:#FF9800,color:#fff
 ```
 
 ## ⚙️ Core Architecture & Features
