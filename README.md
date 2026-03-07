@@ -14,54 +14,50 @@ The system uses a state machine to manage the conversation flow, handle backgrou
 
 ```mermaid
 graph TD
-    A([Start]) --> R{Route by Step}
+    A([Start]) --> R{Router}
 
-    R -->|ask_relationship / ask_gender<br>ask_hobbies / ask_budget| B(Interviewer Node)
-    B --> Z([END — wait for user input])
+    R -->|interview| B[Interviewer Node\nAsk about recipient]
+    B --> WAIT([⏸ Wait for user])
 
-    R -->|pre_process| D(Pre-Process Node)
-    D -->|LLM: Keyword Extraction| D
-    D -->|budget known| F
+    R -->|pre_process| D[Pre-Process Node\nLLM keyword extraction]
     D -->|budget missing| B
+    D -->|budget found| F
 
-    R -->|search| F(Search Node)
-    F -->|pgvector Cosine Similarity| G[(PostgreSQL + pgvector)]
-    F -->|no results & not refined| REF(Refiner Node)
-    F -->|results found or already refined| H(Present Results Node)
+    R -->|search| F[Search Node\npgvector cosine similarity]
+    F --> G[(PostgreSQL + pgvector)]
+    F -->|no results| REF[Refiner Node\nExpand budget & retry]
+    REF --> F
+    F -->|results found| H[Present Results]
 
-    REF -->|expand budget / retry| F
+    H -->|first pass| FEED([⏸ Await feedback])
+    H -->|already refined| END2([End Session])
 
-    H -->|results + not refined yet| Z2([END — await feedback])
-    H -->|results + already refined| Z3([END — session done])
-    H -->|no results + not refined| Z2
-    H -->|no results + already refined| Z3
-
-    Z2 -.->|User: Refine / New Hobbies| A
-    Z2 -.->|User: Done| K([End Session])
+    FEED -.->|refine / new hobbies| A
+    FEED -.->|done| END1([End])
 
     style A fill:#4CAF50,color:#fff
-    style K fill:#f44336,color:#fff
+    style END1 fill:#f44336,color:#fff
+    style END2 fill:#f44336,color:#fff
     style G fill:#1565C0,color:#fff
-    style Z fill:#FF9800,color:#fff
-    style Z2 fill:#FF9800,color:#fff
-    style Z3 fill:#f44336,color:#fff
+    style WAIT fill:#FF9800,color:#fff
+    style FEED fill:#FF9800,color:#fff
 ```
 
 ## ⚙️ Core Architecture & Features
 
-* ** Agentic State Machine (LangGraph)**
+* **Agentic State Machine (LangGraph)**
   Manages the entire conversational flow using a typed state (`GiftAgentState`). It tracks session history, scales budgets dynamically, and prevents AI hallucination loops.
 
-* ** Hybrid Semantic Search**
+* **Hybrid Semantic Search**
   Combines OpenAI vector embeddings (`text-embedding-3-small`) with strict SQL metadata filtering (budget, gender, relationship) using PostgreSQL and `pgvector`.
 
-* ** Asynchronous UI Optimization**
+* **Asynchronous UI Optimization**
   Heavy LLM tasks (like keyword extraction) are offloaded to custom background threads, keeping the Streamlit frontend highly responsive during user interviews.
 
-* ** Smart Refinement Loop**
+* **Smart Refinement Loop**
   Seamlessly handles user feedback. It updates the state, recalculates vectors, and filters previously seen items without losing the session context.
 
-* ** Decoy Resistance & Explainable AI**
+* **Decoy Resistance & Explainable AI**
   Generates personalized, real-time reasoning for every recommendation. The search logic is rigorously tested to differentiate tricky lexical traps (e.g., "Java programming" vs. "Java coffee").
 
 ## 🛠️ Tech Stack
